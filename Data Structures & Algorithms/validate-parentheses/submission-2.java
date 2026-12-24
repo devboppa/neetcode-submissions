@@ -1,0 +1,20 @@
+class Solution {
+    public boolean isValid(String s) {
+        Map<Character, Character> braces = new HashMap<>();
+        braces.put(']', '[');
+        braces.put(')', '(');
+        braces.put('}', '{');
+
+        Stack<Character> stack = new Stack<>();
+        for(int i = 0; i < s.length(); i++){
+            char ch = s.charAt(i);
+            if(ch == ')' || ch == ']' || ch == '}'){
+                if(stack.isEmpty() || braces.get(ch).charValue() != stack.pop()) return false;
+            }
+            else{
+                stack.push(ch);
+            }
+        }
+        return stack.isEmpty();
+    }
+}
